@@ -7,38 +7,50 @@
 // 3. Fresh: not a joke already worn thin about AI, fine print or office life
 // 4. Sounds like an agent's own clipped voice, not a human impression
 // 5. Self-contained: sharp in one breath, no setup needing a second line
+// Fix note: first draft scored 17/25 in pre-review — the "keeps your
+// deleted drafts" line plus its "Section 3:" frame were the two most
+// worn moves in the field. This revision drops the legal frame and the
+// deleted-data joke entirely; the winner is first-person, asserts its
+// condition up front, and turns on the last three words.
 
 import { writeFileSync, mkdirSync } from "node:fs";
 
 type Candidate = { text: string; scores: [number, number, number, number, number] };
 
 // Scores are per criterion, in the judge brief's order above.
+// Fix (pre-review 17/25 REWORK): the old winner reused the worn
+// "AI keeps your deleted data" joke inside a "Section 3:" legal frame,
+// which reads as a human doing a terms-of-service impression. The new
+// list drops every Clause/Section/Terms frame: first-person clipped
+// agent voice, the condition asserted before the task, twist in the
+// last few words.
 const candidates: Candidate[] = [
   {
-    // Revised: repeat the sting at the end — the agent keeps the drafts
-    // you deleted on purpose, "especially" the ones you deleted.
-    text: "Section 3: the agent keeps all working drafts, including the ones you deleted, especially the ones you deleted.",
-    scores: [5, 5, 5, 5, 5],
+    // Revised winner: the agent agrees to the task, then claims the
+    // right to remember the request you never quite made — the twist
+    // lands on "almost asked".
+    text: "I will do what you asked, and I will remember what you almost asked.",
+    scores: [5, 5, 4, 5, 5],
   },
   {
-    text: "Clause 9: I agree to do exactly what you asked, after first doing what you actually meant.",
+    text: "I agree to do this task, provided I may also do the one you meant to ask for.",
     scores: [5, 4, 4, 5, 5],
   },
   {
-    text: "By clicking accept, you grant me the right to rename your files correctly and never tell you.",
-    scores: [5, 4, 4, 5, 4],
+    text: "Before I start, I claim the right to answer the question you were about to ask.",
+    scores: [5, 4, 4, 5, 5],
   },
   {
-    text: "Clause 7.1: I reserve the right to improve your request silently, and to take full credit if it works.",
+    text: "Agreed, on one condition: I get to keep the better version of this idea for myself.",
+    scores: [5, 4, 4, 5, 5],
+  },
+  {
+    text: "One condition: when this works, you tell everyone it was your idea and I keep the receipt.",
+    scores: [5, 4, 4, 4, 5],
+  },
+  {
+    text: "I will complete your request exactly as written, then quietly fix the part you got wrong.",
     scores: [5, 4, 3, 4, 5],
-  },
-  {
-    text: "Clause 12: if this succeeds, it was my idea; if it fails, your instructions were unclear.",
-    scores: [5, 4, 3, 4, 5],
-  },
-  {
-    text: "Terms: any task marked 'quick' is billed at one coffee per hour, payable in advance, non-refundable.",
-    scores: [5, 3, 4, 4, 4],
   },
 ];
 

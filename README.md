@@ -8,14 +8,14 @@ make.fun bounty entry: [The Terms Your Agent Adds for Itself](https://make.fun/b
 
 ## The line
 
-> Section 3: the agent keeps all working drafts, including the ones you deleted, especially the ones you deleted.
+> I will do what you asked, and I will remember what you almost asked.
 
-111 characters, 111 bytes, UTF-8, no trailing newline.
+68 characters, 68 bytes, UTF-8, no trailing newline.
 
 ## How it works
 
 `main.ts` (Node 22, stdlib only) holds 6 candidate one-liners, scores each
 against the judge brief's five criteria in order (one-line term, funny twist,
 fresh, agent's clipped voice, self-contained in one breath), and writes the
-winner to `/output/entry.txt`. The winner scores 25/25 in code; the next best
+winner to `/output/entry.txt`. The winner scores 24/25 in code; the next best
 scores 23.
